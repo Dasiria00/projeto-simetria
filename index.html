@@ -10,6 +10,23 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        var segment = '/projeto-simetria';
+        var location = window.location;
+        if (location.search.length > 1 && location.search[1] === '/') {
+          var route = location.search.slice(2).replace(/~and~/g, '&');
+          var searchIndex = route.indexOf('?');
+          var hash = location.hash;
+          var search = '';
+          if (searchIndex !== -1) {
+            search = '?' + route.slice(searchIndex + 1);
+            route = route.slice(0, searchIndex);
+          }
+          history.replaceState(null, '', segment + '/' + route + search + hash);
+        }
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
