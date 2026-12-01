@@ -1,0 +1,103 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-uece-navy: var(--uece-navy);
+  --color-uece-wordmark: var(--uece-wordmark);
+  --color-glass-border: var(--glass-border);
+  --color-lab-surface: var(--lab-surface);
+  --color-lab-card: var(--lab-card);
+  --color-lab-foreground: var(--lab-foreground);
+  --color-lab-muted: var(--lab-muted);
+  --color-lab-border: var(--lab-border);
+  --color-lab-accent: var(--lab-accent);
+  --color-lab-accent-soft: var(--lab-accent-soft);
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: oklch(0.08 0.018 258);
+  --foreground: oklch(0.96 0.01 245);
+  --card: oklch(0.14 0.028 256 / 72%);
+  --card-foreground: oklch(0.96 0.01 245);
+  --primary: oklch(0.78 0.11 242);
+  --primary-foreground: oklch(0.12 0.03 258);
+  --secondary: oklch(0.19 0.032 256);
+  --secondary-foreground: oklch(0.93 0.014 245);
+  --muted: oklch(0.18 0.025 256);
+  --muted-foreground: oklch(0.76 0.024 248);
+  --accent: oklch(0.24 0.045 252);
+  --accent-foreground: oklch(0.97 0.008 245);
+  --border: oklch(0.78 0.08 242 / 18%);
+  --ring: oklch(0.78 0.11 242);
+  --uece-navy: oklch(0.12 0.032 256);
+  --uece-wordmark: oklch(0.45 0.115 264);
+  --uece-hairline: oklch(0.84 0.095 242);
+  --glass: oklch(0.14 0.03 258 / 64%);
+  --glass-hover: oklch(0.18 0.042 255 / 78%);
+  --glass-border: oklch(0.82 0.075 242 / 20%);
+  --glass-border-hover: oklch(0.84 0.105 242 / 46%);
+  --lab-surface: oklch(0.975 0.006 248);
+  --lab-card: oklch(1 0 0);
+  --lab-foreground: oklch(0.18 0.03 258);
+  --lab-muted: oklch(0.45 0.028 254);
+  --lab-border: oklch(0.88 0.018 250);
+  --lab-accent: oklch(0.46 0.14 256);
+  --lab-accent-soft: oklch(0.94 0.028 250);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, a { font: inherit; }
+}
+
+@utility uece-header-bar {
+  background: linear-gradient(180deg, oklch(0.1 0.025 258) 0%, oklch(0.14 0.035 256) 100%);
+  border-bottom: 1px solid color-mix(in oklab, var(--uece-hairline) 78%, transparent);
+  box-shadow: 0 1px 14px color-mix(in oklab, var(--uece-hairline) 28%, transparent);
+}
+
+@utility cosmic-glass-card {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px) saturate(125%);
+  transition: background-color 200ms ease, border-color 200ms ease, transform 200ms ease;
+  &:hover {
+    background-color: var(--glass-hover);
+    border-color: var(--glass-border-hover);
+    transform: translateY(-2px);
+  }
+}
