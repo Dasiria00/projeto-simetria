@@ -20,7 +20,7 @@ function Index() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <UeceHeader subtitle="Central Interativa de Experimentos de Física" />
       <main className="relative flex flex-1 flex-col overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/cosmic-black-hole.png)' }} />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${import.meta.env.BASE_URL}cosmic-black-hole.png)` }} />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/55 via-background/35 to-background/85 lg:bg-gradient-to-r lg:from-background/80 lg:via-background/35 lg:to-transparent" />
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 py-8 sm:px-6 sm:py-10 lg:px-10 lg:py-12">
           <section className="w-full">
